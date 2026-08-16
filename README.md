@@ -4,6 +4,16 @@ Consumer-finance complaint triage grounded in federal regulation. Free-text
 grievances are mapped to the provisions of 12 CFR they implicate, and every
 claim the system makes is bound to a real regulation row before it can be shown.
 
+The problem, concretely. Someone writes:
+
+> *"they kept calling me at work after I told them to stop"*
+
+Somewhere in 12 CFR § 1006.6(b)(1)(iii) the government says a debt collector
+must not communicate *"at the consumer's place of employment if the debt
+collector knows or has reason to know that the consumer's employer prohibits
+such communications."* Same event, two professions, almost no shared vocabulary.
+Redress closes that gap — and, more to the point, proves it closed it.
+
 The point of the project is that **the retrieval is measured, not asserted.**
 Ground truth comes free: the CFPB labels every complaint with a `product` at
 intake, and which CFR part governs a product is a matter of statute. That yields
@@ -99,14 +109,14 @@ zero. That is the argument for reporting per-segment numbers at all.
 
 ### 2. Hallucinated citations are a foreign-key problem
 
-The mapper agent never writes a citation string. It selects from numbered
-provisions that retrieval actually returned, and the renderer resolves those
-selections against corpus rows. A provision the model invents has no row to join
-to, so it cannot reach the page.
+Over 8 real complaints the citation gate **rejected 27.8% of attempted
+citations**, with 100% of those that rendered resolving to a real corpus row.
+Roughly one in four provisions the model wanted to cite was not supportable, and
+none of them reached the analyst.
 
-Over 8 real complaints the gate **rejected 27.8% of attempted citations** —
-roughly one in four provisions this model wanted to cite was not supportable,
-and none of them reached the analyst.
+The gate is not a filter applied after the fact — agents emit references to rows
+rather than prose, so an invented provision has nothing to join to and cannot be
+rendered at all. Mechanism in [How it works §4](#4-the-citation-gate).
 
 ### 3. Three LLM components measured worse than free alternatives
 
@@ -130,7 +140,21 @@ brief with a dissent attached.
 
 ---
 
-## Architecture
+## How it works
+
+```
+complaint narrative
+   ↓
+[1] part classifier   →  which regulation governs this?      kNN        ~1 ms
+   ↓
+[2] retrieval         →  which paragraphs, specifically?     BM25+vec   ~2 ms
+   ↓
+[3] council           →  what does it mean, and what now?    6 agents   ~80 s
+   ↓
+[4] citation gate     →  can every claim be proven?          DB join
+   ↓
+analyst brief
+```
 
 ```
 ingest/       eCFR XML  ->  citable nodes
@@ -154,20 +178,143 @@ eval.py · eval_outcome.py · run_council.py · precompute.py
 reports/      every number in this README, dated, with its raw JSON
 ```
 
-**Why the parser is the hard part.** Regulations are a tree and the path through
-it *is* the citation, but eCFR ships them as flat `<P>` siblings with the
-structure encoded only in leading `(a)`/`(1)`/`(i)`/`(A)` markers. Three things
-make that non-trivial, each found by a wrong number rather than by reading code:
+### 1. Ingestion — making regulations citable
+
+The hard part is not volume. It is that **the citation *is* the structure**, and
+eCFR does not ship the structure. Every `<P>` is a flat sibling, and the tree
+exists only inside the leading markers:
+
+```xml
+<P>(b) Repeated or continuous telephone calls—(1) In general. …</P>
+<P>(2) Telephone call frequencies. (i) Subject to the exclusions in paragraph (b)(3)…</P>
+<P>(A) More than seven times within seven consecutive days; nor</P>
+```
+
+Producing `12 CFR § 1006.14(b)(2)(i)(A)` means reconstructing that path from the
+markers alone. Three things make it genuinely hard, and each one silently
+produced wrong citations before a report caught it:
 
 - **The hierarchy cycles** — `(a)→(1)→(i)→(A)→(1)→(i)`. Pinning each marker kind
   to one depth collapses § 1026.36(f)(3)(ii)(A)(1)(i) onto level 3, where it
   collides with an existing paragraph and strands everything after it.
 - **`(i)` after `(h)` is ambiguous** — ninth letter, or first romanette? Both are
-  legal CFR and left context cannot decide. It needs one marker of lookahead:
-  `(ii)` proves romanette, `(j)` proves paragraph.
+  legal CFR and left context cannot decide. The parser applies each reading to a
+  trial stack and asks which one explains the *next* marker: `(ii)` proves
+  romanette, `(j)` proves paragraph. One marker of lookahead, and it is required
+  for correctness rather than an optimisation.
 - **Not every parenthesis is structure** — `(iii) Placed to the persons described
   in § 1006.6(d)(1)(ii) through (vi)` contains one structural marker and four
-  citations.
+  citations. A marker only counts as structure where structure is possible:
+  start of paragraph, after an em dash, or after a sentence break not preceded
+  by a referring word.
+
+Ingestion also links **Supplement I**, the CFPB's binding commentary, to the
+rules it construes — comment `1006.14(b)(2)(i)-1` becomes a foreign key to node
+`1006.14(b)(2)(i)`. That edge matters more than it sounds:
+
+> **The rule** says a collector is *presumed to comply … if the debt collector
+> places a telephone call to a particular person neither:*
+> **The commentary** says *more than seven times within seven consecutive days.*
+
+The rule states the requirement abstractly; the commentary carries the number
+the consumer is actually asking about. Retrieval needs both, labelled.
+
+Each node is embedded with its ancestry prefixed, so an isolated clause stays
+interpretable on its own:
+
+```
+12 CFR § 1006.14(b)(2)(i) — Subpart B—Rules for FDCPA Debt Collectors >
+Harassing, oppressive, or abusive conduct > Repeated or continuous telephone calls
+Subject to the exclusions in paragraph (b)(3) of this section…
+```
+
+### 2. Retrieval — four stages, each measured separately
+
+**Part classifier.** kNN over 2,183 training narratives, which are already
+embedded for retrieval, so it costs one matrix multiply and no new model.
+Neighbours vote for *CFR parts* rather than products, since several products map
+to one part. It selects the smallest set of parts reaching 65% of the vote mass
+— tuned on dev, ~1.38 parts per query — and retrieval is restricted to those.
+
+**BM25.** Okapi, k1=1.2 / b=0.75, 7,767-term inverted index. The tokenizer keeps
+`1026.13` as a single token; splitting on the period would destroy the highest
+signal term a citation query can contain.
+
+**Dense vectors.** `nomic-embed-text`, 768 dimensions, cosine over a normalised
+matrix. At 10 K nodes an exact matmul takes milliseconds, so there is nothing to
+approximate; HNSW only becomes necessary once this moves to Postgres.
+
+**Reciprocal rank fusion.** `score(d) = Σ 1/(60 + rank)`. Rank fusion rather
+than a weighted score blend because BM25 scores are unbounded sums of IDF terms
+while cosine is confined to [−1, 1] — a linear blend needs per-corpus tuning and
+drifts whenever the term distribution shifts. RRF reads only positions.
+
+The classifier is not an obvious stage; it exists because fusion alone failed in
+a specific, diagnosable way. See [finding 1](#1-rank-fusion-can-score-below-both-of-its-inputs).
+
+### 3. The council — six agents
+
+| Agent | Kind | Produces |
+|---|---|---|
+| Extractor | LLM | institution, dates, amounts, completeness, what is still missing |
+| Regulation Mapper | LLM | claims bound to specific provisions |
+| Harm Assessor | LLM | severity, urgency, exposure, with the justifying span |
+| **Pattern Analyst** | **deterministic** | nearest prior complaints, institution volume, untimely rate vs sector |
+| Dissent | LLM | objections with strengths — argues *against* acting |
+| Synthesiser | LLM | outcome forecast, recommendation, confidence |
+
+Extractor, mapper, harm and pattern are independent. Dissent runs after them
+because it needs something to argue with. The synthesiser runs last and is told
+which inputs are missing.
+
+**Pattern is deliberately not an LLM.** "This institution has 65 complaints and
+answers 0% of them late, against a 2% sector rate" is computed from the corpus,
+not recalled by a model. Train split only, so a test complaint cannot find
+itself among its own neighbours.
+
+**Dissent is not decoration.** A council whose members all read the same evidence
+and all try to be helpful converges and reports high confidence. An agent whose
+only instruction is to defeat the case costs one call, and measured by
+withholding its objections and re-running synthesis, it **changed the decision
+4 times out of 4**.
+
+### 4. The citation gate
+
+The architectural core, and the reason the briefs are trustworthy. **The mapper
+never writes a citation string.** It receives the provisions retrieval returned,
+numbered, and selects among them:
+
+```
+[1] A debt collector must not place telephone calls repeatedly…
+[2] …at the consumer's place of employment…
+
+→ {"claim": "…", "candidate": 2, "confidence": 0.8}
+```
+
+The renderer resolves `candidate: 2` to a node ID and joins it against the
+corpus. A provision the model invents has no row to join to, so it cannot reach
+the page. Hallucination becomes a lookup failure — countable, and counted.
+
+Degradation follows the same principle. Any agent may fail; when one does its
+section renders as `[Harm assessment unavailable — agent failed; no substitute
+generated]`, the synthesiser is told, and confidence is penalised **in code**
+(−0.15 per missing input, −0.25 × strongest objection) rather than left to the
+model, which otherwise reports the confidence it would have had anyway.
+
+### 5. Evaluation — why any of this is believable
+
+Annotating query→passage relevance is the usual blocker for evaluating a domain
+RAG system. Here it is avoidable, because CFPB assigns every complaint a
+`product` at intake and which CFR part governs a product is a matter of statute:
+
+```
+Debt collection    → 1006 (Reg F)        Credit card   → 1026 (Reg Z)
+Credit reporting   → 1022 (Reg V)        Mortgage      → 1024 + 1026
+Checking / prepaid → 1005 (Reg E)        Student loan  → 1026
+```
+
+Every comparison uses an **exact McNemar test on paired per-query outcomes**, not
+a difference of averages, and the eval CLI prints what it excluded and why.
 
 ---
 
