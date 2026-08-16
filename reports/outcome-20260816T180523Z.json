@@ -1,0 +1,39 @@
+{
+  "generated_at": "20260816T180523Z",
+  "target": "company_response -> relief | explanation",
+  "test_base_rate_relief": 0.2070393374741201,
+  "knn_threshold": 0.4,
+  "results": {
+    "majority class": {
+      "name": "majority class",
+      "n": 483,
+      "accuracy": 0.7929606625258799,
+      "macro_f1": 0.4422632794457275,
+      "relief_precision": 0.0,
+      "relief_recall": 0.0,
+      "relief_f1": 0.0,
+      "predicted_relief": 0
+    },
+    "product prior": {
+      "name": "product prior",
+      "n": 483,
+      "accuracy": 0.7971014492753623,
+      "macro_f1": 0.6469298245614035,
+      "relief_precision": 0.5147058823529411,
+      "relief_recall": 0.35,
+      "relief_f1": 0.41666666666666663,
+      "predicted_relief": 68
+    },
+    "kNN over narratives": {
+      "name": "kNN over narratives",
+      "n": 483,
+      "accuracy": 0.772256728778468,
+      "macro_f1": 0.6276491365777079,
+      "relief_precision": 0.43902439024390244,
+      "relief_recall": 0.36,
+      "relief_f1": 0.3956043956043956,
+      "predicted_relief": 82
+    }
+  },
+  "council_records": []
+}

@@ -1,0 +1,411 @@
+{
+  "generated_at": "20260816T190345Z",
+  "target": "company_response -> relief | explanation",
+  "test_base_rate_relief": 0.2070393374741201,
+  "knn_threshold": 0.4,
+  "results": {
+    "majority class": {
+      "name": "majority class",
+      "n": 483,
+      "accuracy": 0.7929606625258799,
+      "macro_f1": 0.4422632794457275,
+      "relief_precision": 0.0,
+      "relief_recall": 0.0,
+      "relief_f1": 0.0,
+      "predicted_relief": 0
+    },
+    "product prior": {
+      "name": "product prior",
+      "n": 483,
+      "accuracy": 0.7971014492753623,
+      "macro_f1": 0.6469298245614035,
+      "relief_precision": 0.5147058823529411,
+      "relief_recall": 0.35,
+      "relief_f1": 0.41666666666666663,
+      "predicted_relief": 68
+    },
+    "kNN over narratives": {
+      "name": "kNN over narratives",
+      "n": 483,
+      "accuracy": 0.772256728778468,
+      "macro_f1": 0.6276491365777079,
+      "relief_precision": 0.43902439024390244,
+      "relief_recall": 0.36,
+      "relief_f1": 0.3956043956043956,
+      "predicted_relief": 82
+    },
+    "council": {
+      "name": "council (LLM)",
+      "n": 40,
+      "accuracy": 0.75,
+      "macro_f1": 0.5670995670995671,
+      "relief_precision": 0.3333333333333333,
+      "relief_recall": 0.25,
+      "relief_f1": 0.28571428571428575,
+      "predicted_relief": 6
+    },
+    "council_n": 40
+  },
+  "council_records": [
+    {
+      "complaint_id": "9954725",
+      "product": "Mortgage",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9553021",
+      "product": "Debt or credit management",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9884147",
+      "product": "Vehicle loan or lease",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9999352",
+      "product": "Credit reporting or other personal consumer reports",
+      "truth": "relief",
+      "predicted": "relief",
+      "relief_likelihood": 0.5,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9428953",
+      "product": "Debt or credit management",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "7452394",
+      "product": "Credit reporting, credit repair services, or other personal consumer reports",
+      "truth": "relief",
+      "predicted": "relief",
+      "relief_likelihood": 0.7,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9980779",
+      "product": "Credit card",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9985053",
+      "product": "Credit card",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9840618",
+      "product": "Student loan",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9962161",
+      "product": "Credit card",
+      "truth": "relief",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9947902",
+      "product": "Mortgage",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9984821",
+      "product": "Credit card",
+      "truth": "relief",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9796854",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9988778",
+      "product": "Debt collection",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9989948",
+      "product": "Debt collection",
+      "truth": "explanation",
+      "predicted": "relief",
+      "relief_likelihood": 0.5,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9752489",
+      "product": "Debt or credit management",
+      "truth": "relief",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "close with explanation",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9962256",
+      "product": "Student loan",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9767450",
+      "product": "Prepaid card",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9893330",
+      "product": "Money transfer, virtual currency, or money service",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9969807",
+      "product": "Student loan",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9999201",
+      "product": "Credit reporting or other personal consumer reports",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9984730",
+      "product": "Debt collection",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9876750",
+      "product": "Debt or credit management",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9949983",
+      "product": "Money transfer, virtual currency, or money service",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9898683",
+      "product": "Vehicle loan or lease",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9922346",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "close with explanation",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9937326",
+      "product": "Student loan",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9904883",
+      "product": "Student loan",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9983993",
+      "product": "Debt collection",
+      "truth": "relief",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "7453672",
+      "product": "Credit reporting, credit repair services, or other personal consumer reports",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9999744",
+      "product": "Credit reporting or other personal consumer reports",
+      "truth": "relief",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9893647",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "truth": "relief",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9999977",
+      "product": "Credit reporting or other personal consumer reports",
+      "truth": "explanation",
+      "predicted": "relief",
+      "relief_likelihood": 0.5,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9990591",
+      "product": "Credit card",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9999516",
+      "product": "Credit reporting or other personal consumer reports",
+      "truth": "explanation",
+      "predicted": "relief",
+      "relief_likelihood": 0.8,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "7452086",
+      "product": "Credit reporting, credit repair services, or other personal consumer reports",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9949994",
+      "product": "Prepaid card",
+      "truth": "explanation",
+      "predicted": "relief",
+      "relief_likelihood": 0.5,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9372203",
+      "product": "Debt or credit management",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9973153",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    },
+    {
+      "complaint_id": "9934499",
+      "product": "Student loan",
+      "truth": "explanation",
+      "predicted": "explanation",
+      "relief_likelihood": 0.0,
+      "disposition": "route to institution",
+      "unavailable": []
+    }
+  ]
+}

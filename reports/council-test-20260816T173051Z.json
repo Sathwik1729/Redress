@@ -1,0 +1,108 @@
+{
+  "generated_at": "20260816T173051Z",
+  "model": "qwen2.5:3b",
+  "broken_agents": null,
+  "citation_existence_ok": true,
+  "records": [
+    {
+      "complaint_id": "9914858",
+      "product": "Money transfer, virtual currency, or money service",
+      "company": "WELLS FARGO & COMPANY",
+      "disposition": "refer to regulator",
+      "confidence": 0.65,
+      "claims": [
+        {
+          "claim": "The reversal of a direct deposit made in error is not an unauthorized EFT when it involves a credit made to the wrong consumer's account.",
+          "node_id": "1005.2(m)-5",
+          "citation": "Comment 1005.2(m)-5"
+        }
+      ],
+      "objections": [],
+      "unavailable": [
+        "dissent"
+      ],
+      "seconds": 94.0,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 12103.965864982456,
+            "tokens_in": 180,
+            "tokens_out": 140,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 40335.81553195836,
+            "tokens_in": 1096,
+            "tokens_out": 91,
+            "attempts": 2,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 7060.401621973142,
+            "tokens_in": 153,
+            "tokens_out": 112,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.5322240069508553,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "failed",
+            "latency_ms": 24045.783893030602,
+            "tokens_in": 232,
+            "tokens_out": 0,
+            "attempts": 2,
+            "error": "no JSON object found in '{\\n  \"objections\": [\\n    {\\n      \"objection\": \"The reversal of a direct deposit made in error is not an unauthorized EFT when it involves a credit made to the wr'",
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 10410.762687970418,
+            "tokens_in": 306,
+            "tokens_out": 138,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [
+          "dissent"
+        ],
+        "tokens_in": 1967,
+        "tokens_out": 481,
+        "latency_ms": 93958.3,
+        "cost_usd": 0.0,
+        "citations_accepted": 1,
+        "citations_rejected": 0,
+        "citation_acceptance": 1.0
+      }
+    }
+  ]
+}

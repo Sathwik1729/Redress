@@ -1,0 +1,899 @@
+{
+  "generated_at": "20260816T174353Z",
+  "model": "qwen2.5:3b",
+  "broken_agents": null,
+  "citation_existence_ok": true,
+  "records": [
+    {
+      "complaint_id": "9914858",
+      "product": "Money transfer, virtual currency, or money service",
+      "company": "WELLS FARGO & COMPANY",
+      "disposition": "refer to regulator",
+      "confidence": 0.78,
+      "claims": [
+        {
+          "claim": "The reversal of a direct deposit made in error is not an unauthorized EFT when it involves a credit made to the wrong consumer's account.",
+          "node_id": "1005.2(m)-5",
+          "citation": "Comment 1005.2(m)-5"
+        },
+        {
+          "claim": "For direct-deposit-only accounts, a financial institution must send a periodic statement at least quarterly.",
+          "node_id": "1005.9(c)(1)-2",
+          "citation": "Comment 1005.9(c)(1)-2"
+        },
+        {
+          "claim": "The second tier of liability is $500 for the consumer's card being stolen on Monday and learning about it that same day.",
+          "node_id": "1005.6(b)(2)-1",
+          "citation": "Comment 1005.6(b)(2)-1"
+        },
+        {
+          "claim": "Sections 1005.31(b)(1)(i) and (v) require two transfer amount disclosures.",
+          "node_id": "1005.31(b)(1)-2",
+          "citation": "Comment 1005.31(b)(1)-2"
+        },
+        {
+          "claim": "Direct deposits or withdrawals of funds are covered by the term 'electronic fund transfer'.",
+          "node_id": "1005.3(b)(1)-1",
+          "citation": "Comment 1005.3(b)(1)-1"
+        },
+        {
+          "claim": "The definition of error includes circumstances in which a sender pays an amount that differs from the total amount of the transaction.",
+          "node_id": "1005.33(a)-1",
+          "citation": "Comment 1005.33(a)-1"
+        }
+      ],
+      "objections": [
+        {
+          "objection": "The reversal of a direct deposit made in error is not an unauthorized EFT when it involves a credit made to the wrong consumer's account.",
+          "strength": 0.1
+        }
+      ],
+      "unavailable": [],
+      "seconds": 30.9,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 0.13790803495794535,
+            "tokens_in": 180,
+            "tokens_out": 140,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 0.2412020112387836,
+            "tokens_in": 1003,
+            "tokens_out": 320,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 0.016721023712307215,
+            "tokens_in": 153,
+            "tokens_out": 112,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.2872020015493035,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "ok",
+            "latency_ms": 19108.786907978356,
+            "tokens_in": 359,
+            "tokens_out": 293,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 11831.995287968311,
+            "tokens_in": 434,
+            "tokens_out": 128,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [],
+        "tokens_in": 2129,
+        "tokens_out": 993,
+        "latency_ms": 30942.5,
+        "cost_usd": 0.0,
+        "citations_accepted": 6,
+        "citations_rejected": 0,
+        "citation_acceptance": 1.0
+      }
+    },
+    {
+      "complaint_id": "9998872",
+      "product": "Credit reporting or other personal consumer reports",
+      "company": "EQUIFAX, INC.",
+      "disposition": "refer to regulator",
+      "confidence": 0.75,
+      "claims": [
+        {
+          "claim": "Equifax did not comply with the requirements set by 15 USC 1666b (a) regarding the timing of payment information delivery.",
+          "node_id": "1022.43(a)(4)",
+          "citation": "12 CFR \u00a7 1022.43(a)(4)"
+        }
+      ],
+      "objections": [
+        {
+          "objection": "The conduct may be lawful, the cited provisions may not apply, or the facts may be too thin to support the complaint.",
+          "strength": 0.2
+        }
+      ],
+      "unavailable": [],
+      "seconds": 91.5,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 15097.133422037587,
+            "tokens_in": 525,
+            "tokens_out": 183,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 25117.947996011935,
+            "tokens_in": 1427,
+            "tokens_out": 50,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 15083.724943979178,
+            "tokens_in": 498,
+            "tokens_out": 183,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.6221230034716427,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "ok",
+            "latency_ms": 17143.024662975222,
+            "tokens_in": 544,
+            "tokens_out": 164,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 19018.830147979315,
+            "tokens_in": 590,
+            "tokens_out": 251,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [],
+        "tokens_in": 3584,
+        "tokens_out": 831,
+        "latency_ms": 91462.3,
+        "cost_usd": 0.0,
+        "citations_accepted": 1,
+        "citations_rejected": 0,
+        "citation_acceptance": 1.0
+      }
+    },
+    {
+      "complaint_id": "9976495",
+      "product": "Mortgage",
+      "company": "CITIBANK, N.A.",
+      "disposition": "refer to regulator",
+      "confidence": 0.4,
+      "claims": [
+        {
+          "claim": "Citibank's underwriting practices may have been discriminatory based on the provided information.",
+          "node_id": "1026.43(b)(8)-5",
+          "citation": "Comment 1026.43(b)(8)-5"
+        }
+      ],
+      "objections": [
+        {
+          "objection": "The conduct may be lawful, as the underwriting practices were based on standard financial criteria and did not show any discriminatory behavior.",
+          "strength": 0.1
+        },
+        {
+          "objection": "The cited provisions (Comment 1026.43(b)(8)-5) may not apply, as the provided information does not indicate any specific legal or regulatory violations related to these provisions.",
+          "strength": 0.2
+        },
+        {
+          "objection": "The facts are sufficient and do not require further investigation, as all relevant financial details have been provided by the consumer.",
+          "strength": 0.3
+        },
+        {
+          "objection": "The consumer may have misread or misunderstood a disclosure related to their IRA contributions, but this does not justify closing the complaint based on the available information.",
+          "strength": 0.4
+        }
+      ],
+      "unavailable": [],
+      "seconds": 109.9,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 21369.85206900863,
+            "tokens_in": 669,
+            "tokens_out": 230,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 35611.788357025944,
+            "tokens_in": 1446,
+            "tokens_out": 119,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 15063.895708997734,
+            "tokens_in": 592,
+            "tokens_out": 129,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.602899981662631,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "ok",
+            "latency_ms": 20023.778291011695,
+            "tokens_in": 538,
+            "tokens_out": 233,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 17836.608420009725,
+            "tokens_in": 716,
+            "tokens_out": 159,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [],
+        "tokens_in": 3961,
+        "tokens_out": 870,
+        "latency_ms": 109907.5,
+        "cost_usd": 0.0,
+        "citations_accepted": 1,
+        "citations_rejected": 0,
+        "citation_acceptance": 1.0
+      }
+    },
+    {
+      "complaint_id": "7453197",
+      "product": "Credit reporting, credit repair services, or other personal consumer reports",
+      "company": "EQUIFAX, INC.",
+      "disposition": "refer to regulator",
+      "confidence": 0.73,
+      "claims": [
+        {
+          "claim": "The company was sending me payment received alerts on my loan and 3 months later started reporting my account as late to the Credit Bureaus.",
+          "node_id": "1026.5(b)(2)(ii)-2",
+          "citation": "Comment 1026.5(b)(2)(ii)-2"
+        }
+      ],
+      "objections": [
+        {
+          "objection": "The company was sending payment received alerts on the loan and three months later started reporting the account as late to the Credit Bureaus, which may be considered a violation of comment 1026.5(b)(2)(ii)-2 if it can be proven that the initial alert did not accurately reflect the current status of the account.",
+          "strength": 0.3
+        },
+        {
+          "objection": "The cited provisions (comment 1026.5(b)(2)(ii)-2) may not apply as they are specific to certain financial products and services, and this case involves a loan rather than another type of account.",
+          "strength": 0.3
+        },
+        {
+          "objection": "The facts provided in the complaint may be too thin to establish a clear pattern or practice that warrants action, such as the exact timing between the alerts and the credit bureau reports being unclear.",
+          "strength": 0.2
+        },
+        {
+          "objection": "The consumer might have misread or misunderstood a disclosure regarding their rights or obligations under the terms of service, leading to confusion about when they were considered late for payment.",
+          "strength": 0.15
+        }
+      ],
+      "unavailable": [],
+      "seconds": 76.7,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 9861.176582053304,
+            "tokens_in": 154,
+            "tokens_out": 170,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 26644.412920053583,
+            "tokens_in": 1048,
+            "tokens_out": 129,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 5126.526899053715,
+            "tokens_in": 127,
+            "tokens_out": 56,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.6497400356456637,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "ok",
+            "latency_ms": 19249.122451990843,
+            "tokens_in": 209,
+            "tokens_out": 361,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 15831.88681199681,
+            "tokens_in": 481,
+            "tokens_out": 202,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [],
+        "tokens_in": 2019,
+        "tokens_out": 918,
+        "latency_ms": 76714.8,
+        "cost_usd": 0.0,
+        "citations_accepted": 1,
+        "citations_rejected": 0,
+        "citation_acceptance": 1.0
+      }
+    },
+    {
+      "complaint_id": "9991155",
+      "product": "Debt collection",
+      "company": "Experian Information Solutions Inc.",
+      "disposition": "refer to regulator",
+      "confidence": 0.65,
+      "claims": [
+        {
+          "claim": "The complaint implicates regulations related to the prevention of deceptive marketing of free credit reports.",
+          "node_id": "1022.138(a)(2)",
+          "citation": "12 CFR \u00a7 1022.138(a)(2)"
+        }
+      ],
+      "objections": [
+        {
+          "objection": "The conduct may be lawful, as Experian could have a legal defense based on the regulations related to the prevention of deceptive marketing of free credit reports (12 CFR \u00a7 1022.138(a)(2)).",
+          "strength": 0.5
+        },
+        {
+          "objection": "The cited provisions may not apply, as the complaint does not specify which exact regulations were violated and how they relate to the situation.",
+          "strength": 0.4
+        },
+        {
+          "objection": "The facts may be too thin, as the consumer has not provided sufficient evidence or details about the fraudulent account and the documents sent to Experian.",
+          "strength": 0.6
+        },
+        {
+          "objection": "The consumer may have misread a disclosure, as they are unclear on what specific information was incorrect in their credit report and how it relates to the fraudulent account.",
+          "strength": 0.5
+        }
+      ],
+      "unavailable": [],
+      "seconds": 71.0,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 11823.175564000849,
+            "tokens_in": 216,
+            "tokens_out": 201,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 22122.535924019758,
+            "tokens_in": 1103,
+            "tokens_out": 88,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 7939.000171958469,
+            "tokens_in": 189,
+            "tokens_out": 104,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.5581200132146478,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "ok",
+            "latency_ms": 16450.880707008764,
+            "tokens_in": 263,
+            "tokens_out": 259,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 12684.411437949166,
+            "tokens_in": 473,
+            "tokens_out": 144,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [],
+        "tokens_in": 2244,
+        "tokens_out": 796,
+        "latency_ms": 71021.6,
+        "cost_usd": 0.0,
+        "citations_accepted": 1,
+        "citations_rejected": 0,
+        "citation_acceptance": 1.0
+      }
+    },
+    {
+      "complaint_id": "9999717",
+      "product": "Credit reporting or other personal consumer reports",
+      "company": "EQUIFAX, INC.",
+      "disposition": "refer to regulator",
+      "confidence": 0.73,
+      "claims": [
+        {
+          "claim": "My credit reports are inaccurate and causing creditors to deny me credit.",
+          "node_id": "1022.74(f)(1)(iii)(F)",
+          "citation": "12 CFR \u00a7 1022.74(f)(1)(iii)(F)"
+        },
+        {
+          "claim": "The consumer has the right to dispute any inaccurate information in their credit reports.",
+          "node_id": "1022.74(f)(1)(iii)(F)",
+          "citation": "12 CFR \u00a7 1022.74(f)(1)(iii)(F)"
+        },
+        {
+          "claim": "The consumer reporting agencies are required to notify each other if the information reported was inaccurate.",
+          "node_id": "1022.43(e)(4)",
+          "citation": "12 CFR \u00a7 1022.43(e)(4)"
+        }
+      ],
+      "objections": [
+        {
+          "objection": "The conduct may be lawful, as the credit reporting agencies are required to update inaccurate information upon receiving a dispute from the consumer.",
+          "strength": 0.25
+        },
+        {
+          "objection": "The cited provisions do not explicitly require creditors to deny credit solely based on inaccuracies in credit reports. The denial of credit may be due to other factors unrelated to the accuracy of the credit report.",
+          "strength": 0.3
+        },
+        {
+          "objection": "The facts provided are too thin, as there is no clear evidence that the consumer's misreadings or misunderstandings led to the inaccuracies in their credit reports.",
+          "strength": 0.25
+        }
+      ],
+      "unavailable": [],
+      "seconds": 78.5,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 9508.59354500426,
+            "tokens_in": 187,
+            "tokens_out": 162,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 33025.28997999616,
+            "tokens_in": 1089,
+            "tokens_out": 267,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 5064.185232971795,
+            "tokens_in": 160,
+            "tokens_out": 54,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.6579490038566291,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "ok",
+            "latency_ms": 14732.112546043936,
+            "tokens_in": 292,
+            "tokens_out": 233,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 16191.087256011087,
+            "tokens_in": 468,
+            "tokens_out": 215,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [],
+        "tokens_in": 2196,
+        "tokens_out": 931,
+        "latency_ms": 78522.9,
+        "cost_usd": 0.0,
+        "citations_accepted": 3,
+        "citations_rejected": 1,
+        "citation_acceptance": 0.75
+      }
+    },
+    {
+      "complaint_id": "9849824",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "company": "Upstart Holdings, Inc.",
+      "disposition": "refer to regulator",
+      "confidence": 0.53,
+      "claims": [],
+      "objections": [
+        {
+          "objection": "The conduct may be lawful, as Upstart's terms and conditions could be considered legally binding once the promissory note is signed.",
+          "strength": 0.1
+        },
+        {
+          "objection": "The cited provisions may not apply, as the consumer might have misunderstood or misread certain disclosures regarding the loan interest rate and repayment plan.",
+          "strength": 0.2
+        },
+        {
+          "objection": "The facts are too thin, as there is insufficient evidence to support the consumer's claim that they were misled by Upstart's terms and conditions.",
+          "strength": 0.3
+        }
+      ],
+      "unavailable": [],
+      "seconds": 91.8,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 18508.149239991326,
+            "tokens_in": 387,
+            "tokens_out": 217,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 28209.051511017606,
+            "tokens_in": 1289,
+            "tokens_out": 49,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 12848.672319028992,
+            "tokens_in": 360,
+            "tokens_out": 162,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.4009870355948806,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "ok",
+            "latency_ms": 15659.182405972388,
+            "tokens_in": 401,
+            "tokens_out": 194,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 16598.093906010035,
+            "tokens_in": 556,
+            "tokens_out": 184,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [],
+        "tokens_in": 2993,
+        "tokens_out": 806,
+        "latency_ms": 91824.6,
+        "cost_usd": 0.0,
+        "citations_accepted": 0,
+        "citations_rejected": 1,
+        "citation_acceptance": 0.0
+      }
+    },
+    {
+      "complaint_id": "9833226",
+      "product": "Debt or credit management",
+      "company": "CAPITAL ONE FINANCIAL CORPORATION",
+      "disposition": "refer to regulator",
+      "confidence": 0.42,
+      "claims": [],
+      "objections": [
+        {
+          "objection": "The consumer's complaint may be based on a misinterpretation of the law and regulations, as they are not clear about which provisions apply to their situation.",
+          "strength": 0.25
+        },
+        {
+          "objection": "The conduct described might be lawful under certain circumstances or interpretations of existing laws, making it difficult for the panel to conclusively determine that the actions were illegal without more specific evidence.",
+          "strength": 0.3
+        },
+        {
+          "objection": "There may not be sufficient facts presented in the complaint to support a strong case against the defendants, as some details are vague or unclear.",
+          "strength": 0.25
+        }
+      ],
+      "unavailable": [],
+      "seconds": 85.1,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 13315.02510100836,
+            "tokens_in": 391,
+            "tokens_out": 159,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 30934.535935986787,
+            "tokens_in": 1293,
+            "tokens_out": 124,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 8985.030806041323,
+            "tokens_in": 364,
+            "tokens_out": 66,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.4143030275590718,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "ok",
+            "latency_ms": 15315.5363270198,
+            "tokens_in": 405,
+            "tokens_out": 218,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 16507.521090039518,
+            "tokens_in": 583,
+            "tokens_out": 211,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [],
+        "tokens_in": 3036,
+        "tokens_out": 778,
+        "latency_ms": 85059.1,
+        "cost_usd": 0.0,
+        "citations_accepted": 0,
+        "citations_rejected": 3,
+        "citation_acceptance": 0.0
+      }
+    }
+  ]
+}

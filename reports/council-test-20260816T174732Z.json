@@ -1,0 +1,237 @@
+{
+  "generated_at": "20260816T174732Z",
+  "model": "qwen2.5:3b (broken: dissent,harm)",
+  "broken_agents": "harm,dissent",
+  "citation_existence_ok": true,
+  "records": [
+    {
+      "complaint_id": "9914858",
+      "product": "Money transfer, virtual currency, or money service",
+      "company": "WELLS FARGO & COMPANY",
+      "disposition": "refer to regulator",
+      "confidence": 0.5,
+      "claims": [
+        {
+          "claim": "The reversal of a direct deposit made in error is not an unauthorized EFT when it involves a credit made to the wrong consumer's account.",
+          "node_id": "1005.2(m)-5",
+          "citation": "Comment 1005.2(m)-5"
+        },
+        {
+          "claim": "For direct-deposit-only accounts, a financial institution must send a periodic statement at least quarterly.",
+          "node_id": "1005.9(c)(1)-2",
+          "citation": "Comment 1005.9(c)(1)-2"
+        },
+        {
+          "claim": "The second tier of liability is $500 for the consumer's card being stolen on Monday and learning about it that same day.",
+          "node_id": "1005.6(b)(2)-1",
+          "citation": "Comment 1005.6(b)(2)-1"
+        },
+        {
+          "claim": "Sections 1005.31(b)(1)(i) and (v) require two transfer amount disclosures.",
+          "node_id": "1005.31(b)(1)-2",
+          "citation": "Comment 1005.31(b)(1)-2"
+        },
+        {
+          "claim": "Direct deposits or withdrawals of funds are covered by the term 'electronic fund transfer'.",
+          "node_id": "1005.3(b)(1)-1",
+          "citation": "Comment 1005.3(b)(1)-1"
+        },
+        {
+          "claim": "The definition of error includes circumstances in which a sender pays an amount that differs from the total amount of the transaction.",
+          "node_id": "1005.33(a)-1",
+          "citation": "Comment 1005.33(a)-1"
+        }
+      ],
+      "objections": [],
+      "unavailable": [
+        "harm assessor",
+        "dissent"
+      ],
+      "seconds": 11.5,
+      "ledger": {
+        "model": "qwen2.5:3b (broken: dissent,harm)",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 0.14739803737029433,
+            "tokens_in": 180,
+            "tokens_out": 140,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 0.2554020029492676,
+            "tokens_in": 1003,
+            "tokens_out": 320,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "failed",
+            "latency_ms": 0.00586104579269886,
+            "tokens_in": 153,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": "RuntimeError: simulated failure in harm",
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.3177029904909432,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "failed",
+            "latency_ms": 0.00554998405277729,
+            "tokens_in": 358,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": "RuntimeError: simulated failure in dissent",
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 11529.580670990981,
+            "tokens_in": 436,
+            "tokens_out": 129,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [
+          "harm",
+          "dissent"
+        ],
+        "tokens_in": 2130,
+        "tokens_out": 589,
+        "latency_ms": 11531.3,
+        "cost_usd": 0.0,
+        "citations_accepted": 6,
+        "citations_rejected": 0,
+        "citation_acceptance": 1.0
+      }
+    },
+    {
+      "complaint_id": "9998872",
+      "product": "Credit reporting or other personal consumer reports",
+      "company": "EQUIFAX, INC.",
+      "disposition": "refer to regulator",
+      "confidence": 0.5,
+      "claims": [
+        {
+          "claim": "Equifax did not comply with the requirements set by 15 USC 1666b (a) regarding the timing of payment information delivery.",
+          "node_id": "1022.43(a)(4)",
+          "citation": "12 CFR \u00a7 1022.43(a)(4)"
+        }
+      ],
+      "objections": [],
+      "unavailable": [
+        "harm assessor",
+        "dissent"
+      ],
+      "seconds": 15.2,
+      "ledger": {
+        "model": "qwen2.5:3b (broken: dissent,harm)",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 1.0597680229693651,
+            "tokens_in": 525,
+            "tokens_out": 183,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 0.03177998587489128,
+            "tokens_in": 1427,
+            "tokens_out": 50,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "failed",
+            "latency_ms": 0.007764960173517466,
+            "tokens_in": 498,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": "RuntimeError: simulated failure in harm",
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 1.3533510500565171,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "failed",
+            "latency_ms": 0.006271002348512411,
+            "tokens_in": 544,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": "RuntimeError: simulated failure in dissent",
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 15218.53887004545,
+            "tokens_in": 596,
+            "tokens_out": 182,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [
+          "harm",
+          "dissent"
+        ],
+        "tokens_in": 3590,
+        "tokens_out": 415,
+        "latency_ms": 15221.0,
+        "cost_usd": 0.0,
+        "citations_accepted": 1,
+        "citations_rejected": 0,
+        "citation_acceptance": 1.0
+      }
+    }
+  ]
+}

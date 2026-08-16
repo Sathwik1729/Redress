@@ -1,0 +1,17 @@
+# Regenerable artifacts. Everything here is reproduced by fetch.py, build.py,
+# complaints.py and precompute.py; none of it belongs in history.
+cache/
+ingest/out/
+ingest/data/*.xml
+ingest/data/complaints.jsonl
+
+# Evaluation reports ARE committed — reports/ is the evidence for every number
+# in the README, and a claim without its report is just an assertion.
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store

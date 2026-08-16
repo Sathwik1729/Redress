@@ -1,0 +1,15 @@
+# The parser and retrieval stack deliberately depend on almost nothing:
+# xml.etree, re, json and urllib from the standard library, plus numpy for the
+# vector maths. That keeps `python build.py` runnable on a clean interpreter.
+numpy>=1.26
+pytest>=8.0
+
+# Inference runs locally through Ollama over HTTP, so there is no client library
+# to install. Two models are needed:
+#
+#   ollama pull nomic-embed-text     # 768-d embeddings, ~274 MB
+#   ollama pull qwen2.5:3b           # council + expansion/rerank, ~1.9 GB
+#
+# Swapping to a hosted provider is a change to two functions:
+#   retrieval/embed.py :: Embedder._embed_batch
+#   retrieval/llm.py   :: LLM.generate

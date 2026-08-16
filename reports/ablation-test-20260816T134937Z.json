@@ -1,0 +1,27 @@
+{
+  "generated_at": "20260816T134937Z",
+  "split": "test",
+  "queries": 448,
+  "excluded": {
+    "Debt or credit management": 37
+  },
+  "corpus_nodes": 10681,
+  "embedding_model": "nomic-embed-text",
+  "llm_model": null,
+  "gold_set": "part-level relevance derived from CFPB product labels",
+  "results": {
+    "bm25": {
+      "label": "BM25 only",
+      "recall@1": 0.5022321428571429,
+      "recall@3": 0.7254464285714286,
+      "recall@10": 0.9017857142857143,
+      "precision@10": 0.5185267857142858,
+      "ndcg@10": 0.6978476950589922,
+      "mrr": 0.6328452735260771,
+      "queries": 448.0,
+      "p50_ms": 1.053555755918621,
+      "p95_ms": 2.3422729573212564,
+      "wall_s": 0.5
+    }
+  }
+}
