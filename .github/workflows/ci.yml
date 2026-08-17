@@ -81,3 +81,39 @@ jobs:
           print(f"ok: {len(parsed.nodes)} rules, {len(comments)} comments, "
                 f"xrefs {rate:.1%}, 0 unplaced markers")
           PY
+
+  api:
+    name: api and database security
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: redress_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      REDRESS_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/redress_test
+      REDRESS_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/redress_test
+      REDRESS_SEED_ANALYST_PASSWORD: ci-analyst
+      REDRESS_SEED_SUPERVISOR_PASSWORD: supervisor-dev-pw
+      REDRESS_SEED_ADMIN_PASSWORD: ci-admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-api.txt pytest httpx
+
+      - name: Apply migrations and seed
+        run: python -m api.migrate --seed
+
+      # These run against a real PostgreSQL because the guarantees under test
+      # are database guarantees. Mocked, every one of them would pass while the
+      # deployed system leaked -- which is exactly the failure this schema was
+      # written to prevent.
+      - name: Authorization, tenant isolation, citation gate
+        run: python -m pytest tests/test_api.py -q

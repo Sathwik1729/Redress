@@ -80,6 +80,26 @@ def _text(element: ET.Element) -> str:
     return " ".join("".join(element.itertext()).split())
 
 
+# A paragraph that is really an anchor: a bare "38(a)(3)(i) Date issued." with
+# no comment number in front of it. Deliberately strict -- comment prose often
+# opens with a citation, and misreading one as an anchor would silently
+# re-parent every comment that follows.
+INLINE_ANCHOR_RE = re.compile(r"^\d{1,3}\((?:[a-zA-Z0-9]{1,4}\)\(?){1,6}\s*[A-Z][^.]{0,70}\.?$")
+MAX_INLINE_ANCHOR_CHARS = 90
+
+
+def _is_inline_anchor(text: str) -> bool:
+    if len(text) > MAX_INLINE_ANCHOR_CHARS:
+        return False
+    # "1. Applicable date..." and "i. Principal reduction..." are comments.
+    if COMMENT_START_RE.match(text) or SUBITEM_START_RE.match(text):
+        return False
+    # One sentence at most; a real anchor is a heading, not prose.
+    if text.count(". ") > 0:
+        return False
+    return bool(INLINE_ANCHOR_RE.match(text))
+
+
 def _split_tokens(rest: str) -> tuple[str, ...]:
     """'a)(1' -> ('a', '1')  -- the inside of a chained marker run."""
     return tuple(token for token in re.split(r"\)\(", rest) if token)
@@ -171,10 +191,32 @@ def parse_supplement(root: ET.Element, *, part: str) -> tuple[list[Comment], lis
                 current = None
             continue
 
-        if child.tag != "P" or anchor is None:
+        if child.tag != "P":
             continue
 
         body = _text(child)
+
+        # Reg Z carries most of its paragraph anchors in <P> elements rather
+        # than headings:
+        #
+        #     <P> 38(a)(3)(i) Date issued.
+        #     <P> 1. Applicable date. For general guidance ...
+        #
+        # Read as prose, the anchor line is swallowed and every comment beneath
+        # it is attributed to the enclosing section instead of the paragraph.
+        # Numbering restarts under each unrecognised anchor, so comment ids
+        # collide -- 1026.38-1 occurred 98 times, and the collisions silently
+        # dropped 1,162 comments at load.
+        if _is_inline_anchor(body):
+            parsed = parse_anchor(body.rstrip("."), part)
+            if parsed is not None:
+                anchor = parsed
+                current = None
+                continue
+
+        if anchor is None:
+            continue
+
         match = COMMENT_START_RE.match(body)
 
         if match:

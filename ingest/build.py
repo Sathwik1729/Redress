@@ -120,7 +120,15 @@ def main() -> int:
         print(f"    comments bound to a rule   —        no Supplement I in this part")
     print(f"    internal xrefs resolved    {resolvable}/{xref_total}"
           f"   {xref_rate:6.1%}  {_bar(xref_rate)}")
+    from collections import Counter as _Counter
+    _dupes = {k: v for k, v in _Counter(n.node_id for n in all_nodes).items() if v > 1}
     print(f"    anchors unparsed           {len(unparsed_anchors)}")
+    # A comment id must identify one provision. Where two comment blocks anchor
+    # to the same paragraph and both number from 1, the id is ambiguous and the
+    # extra rows are not citable -- reported here rather than silently colliding
+    # in whatever store loads them next.
+    print(f"    ambiguous comment ids      {len(_dupes)}"
+          f"   ({sum(_dupes.values()) - len(_dupes)} non-citable rows)")
     print(f"    markers unplaced           {len(parsed.unresolved_markers)}")
 
     print(f"\n  cross-reference kinds")

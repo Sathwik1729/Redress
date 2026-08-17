@@ -1,0 +1,7 @@
+# API runtime only. The retrieval and council stacks are batch workloads with a
+# different dependency set (numpy, a model runtime) and are not installed here.
+fastapi>=0.110
+uvicorn[standard]>=0.27
+psycopg2-binary>=2.9
+argon2-cffi>=23.1
+pydantic>=2.6

@@ -35,7 +35,7 @@ python precompute.py                         # embed corpus + queries (~35 min, 
 python eval.py --split test                  # the retrieval ablation
 python eval_outcome.py                       # outcome forecast vs baselines
 python run_council.py --limit 1              # one analyst brief
-python -m pytest tests ingest/tests -q       # 105 tests
+python -m pytest tests ingest/tests -q       # 134 tests
 ```
 
 Or `./reproduce.sh` to run all of it end to end, `./reproduce.sh fast` to skip
@@ -181,6 +181,12 @@ council/      six agents -> analyst brief
   brief.py    renderer: unresolved claims and dead agents cannot be hidden
   outcome.py  forecast target + baselines
 
+api/          FastAPI service: auth, tenancy, the HTTP surface
+  db.py       tenant-scoped sessions; the privileged path, allowlisted
+  auth.py     Argon2, bearer sessions, require_role at the route boundary
+  migrate.py  apply migrations, seed roles, load the corpus
+migrations/   schema with RLS enabled in the file that creates each table
+
 eval.py · eval_outcome.py · run_council.py · precompute.py · reproduce.sh
 reports/      every number in this README, dated, with its raw JSON
 examples/     a rendered analyst brief, committed so output is readable on sight
@@ -317,7 +323,53 @@ generated]`, the synthesiser is told, and confidence is penalised **in code**
 (−0.15 per missing input, −0.25 × strongest objection) rather than left to the
 model, which otherwise reports the confidence it would have had anyway.
 
-### 5. Evaluation — why any of this is believable
+### 5. The service — tenancy that the database enforces
+
+```bash
+createdb redress
+export REDRESS_DATABASE_URL="dbname=redress"
+python -m api.migrate --seed --load-corpus
+uvicorn api.app:app --port 8000
+```
+
+Verified against a running server and a real database:
+
+```
+health (public)                 200
+protected route, no token       401   <- Phase 1 exit criterion
+login                           token issued
+protected route, with token     200
+analyst -> supervisor route     403   authenticated, not permitted
+wrong password                  401
+GET /regulations/1006.14(b)(2)(i)      12 CFR § 1006.14(b)(2)(i), 3 bound comments
+GET /regulations/9999.99(z)     404
+```
+
+Three commitments, each written against a specific failure in the predecessor
+project:
+
+**RLS is enabled in the migration that creates each table**, and `FORCE`d so the
+owner is not exempt. A table with no policy is unreadable, so an omission fails
+at the first query rather than quietly exposing every tenant. The predecessor
+had policies written and nothing enforcing them, because every query ran through
+a service-role client that bypasses RLS.
+
+**The privileged path is allowlisted and unreachable from HTTP.** `db.session()`
+sets `app.user_id` and `app.org_id` per transaction so policies apply;
+`db.privileged()` refuses to run unless the caller names itself among four
+permitted reasons, and a test parses `api/app.py` to prove no route calls it.
+
+**Authorization sits on the handler, not the page.** The predecessor guarded
+`/hr-admin` pages with middleware while leaving `/api/hr-admin/*` open — every
+protected page's data was one curl away. Here `require_role(...)` is a dependency
+in the route signature, and the exit-criterion test is parameterised over every
+protected route so a new one added without it fails.
+
+The citation gate also becomes a database constraint: `claim_citation.reg_node_id`
+is `NOT NULL REFERENCES reg_node(node_id)`, so a fabricated provision cannot be
+stored even if the application-level gate were bypassed by a bug.
+
+### 6. Evaluation — why any of this is believable
 
 Annotating query→passage relevance is the usual blocker for evaluating a domain
 RAG system. Here it is avoidable, because CFPB assigns every complaint a
@@ -361,14 +413,16 @@ a difference of averages, and the eval CLI prints what it excluded and why.
 
 | Phase | | |
 |---|---|---|
-| 1 | Skeleton, auth, RLS schema, deploy | not started |
+| 1 | Schema, auth, RLS, API | **done** — 401/403 enforced, tenant isolation tested against real Postgres |
 | 2 | Corpus ingestion | **done** — 11,255 nodes, 0 unplaced markers |
 | 3 | Retrieval + ablation | **done** — R@1 50.2% → 80.8% |
 | 4 | Agent council and briefs | **done** — 100% citation existence, 27.8% rejected |
 | 5 | Consumer and supervisor surfaces | not started |
 | 6 | Hardening and write-up | **this document** |
 
-105 tests. Each regression case is a bug that actually occurred, and most were
+Still open: Phase 5 (consumer and supervisor UI). The API is built and tested but has not been deployed to a public URL.
+
+134 tests. Each regression case is a bug that actually occurred, and most were
 silent corruptions — a citation pointing at the wrong provision while looking
 entirely well-formed.
 
