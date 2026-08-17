@@ -25,6 +25,11 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 TEST_DSN = os.environ.get("REDRESS_TEST_DATABASE_URL", "dbname=redress_test")
+
+# The supervisor fixture must sign in with whatever password the database was
+# seeded with, so it is read from the same variable api.migrate reads. Not a
+# credential -- it names one, for a throwaway database.
+SUPERVISOR_PASSWORD = os.environ.get("REDRESS_SEED_SUPERVISOR_PASSWORD", "")
 os.environ["REDRESS_DATABASE_URL"] = TEST_DSN
 
 psycopg2 = pytest.importorskip("psycopg2")
@@ -151,8 +156,12 @@ def test_analyst_cannot_reach_a_supervisor_route(client, orgs):
     assert response.status_code == 403
 
 
+@pytest.mark.skipif(
+    not SUPERVISOR_PASSWORD,
+    reason="set REDRESS_SEED_SUPERVISOR_PASSWORD to the value used when seeding",
+)
 def test_supervisor_can_reach_the_supervisor_route(client):
-    token = token_for(client, "supervisor@redress.local", "supervisor-dev-pw")
+    token = token_for(client, "supervisor@redress.local", SUPERVISOR_PASSWORD)
     response = client.get("/audit", headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 200
 
@@ -308,6 +317,10 @@ def test_no_http_route_calls_the_privileged_path():
 # ------------------------------------------------------------ audit log
 
 
+@pytest.mark.skipif(
+    not SUPERVISOR_PASSWORD,
+    reason="set REDRESS_SEED_SUPERVISOR_PASSWORD to the value used when seeding",
+)
 def test_audit_row_is_written_on_status_change(client, orgs):
     analyst = token_for(client, orgs["tenant-a"]["email"])
     created = client.post(
@@ -316,7 +329,7 @@ def test_audit_row_is_written_on_status_change(client, orgs):
         json={"narrative": "audit trail check " + "y" * 60},
     ).json()
 
-    supervisor = token_for(client, "supervisor@redress.local", "supervisor-dev-pw")
+    supervisor = token_for(client, "supervisor@redress.local", SUPERVISOR_PASSWORD)
     # Different org, so this should 404 rather than mutate.
     response = client.patch(
         f"/complaints/{created['id']}/status",

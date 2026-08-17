@@ -98,9 +98,6 @@ jobs:
     env:
       REDRESS_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/redress_test
       REDRESS_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/redress_test
-      REDRESS_SEED_ANALYST_PASSWORD: ci-analyst
-      REDRESS_SEED_SUPERVISOR_PASSWORD: supervisor-dev-pw
-      REDRESS_SEED_ADMIN_PASSWORD: ci-admin
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -108,8 +105,15 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-api.txt pytest httpx
 
+      # Seed passwords are generated per run rather than pinned in the
+      # workflow, so nothing that looks like a credential lives in the repo.
       - name: Apply migrations and seed
-        run: python -m api.migrate --seed
+        run: |
+          echo "REDRESS_SEED_ANALYST_PASSWORD=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "REDRESS_SEED_SUPERVISOR_PASSWORD=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "REDRESS_SEED_ADMIN_PASSWORD=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          set -a && . <(grep REDRESS_SEED $GITHUB_ENV) && set +a
+          python -m api.migrate --seed
 
       # These run against a real PostgreSQL because the guarantees under test
       # are database guarantees. Mocked, every one of them would pass while the
