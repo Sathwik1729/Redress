@@ -23,6 +23,14 @@ class ValidationError(Exception):
     pass
 
 
+class PlaceholderValue(ValidationError):
+    """The model echoed the prompt's skeleton instead of answering.
+
+    Distinct from a general validation error because the handling differs: an
+    optional field falls back to its default, a required one is a real failure.
+    """
+
+
 @dataclass
 class Field:
     name: str
@@ -134,13 +142,24 @@ def extract_json(text: str) -> dict[str, Any]:
     raise ValidationError(f"no JSON object found in {text[:160]!r}")
 
 
+# The prompt shows a JSON skeleton because it measurably improves small-model
+# compliance, but the model sometimes copies a placeholder back verbatim and
+# "..." then renders into the brief as if it were a finding. Treat these as
+# absent: an optional field falls back to its default, a required one fails
+# validation and triggers the retry.
+PLACEHOLDER_RE = re.compile(r"^(?:[.…\-_\s]*|<[^>]*>|n/?a|none|null|tbd)$", re.IGNORECASE)
+
+
 def _coerce(value: Any, spec: Field) -> Any:
     if spec.kind == "str":
         if isinstance(value, (int, float, bool)):
             return str(value)
         if not isinstance(value, str):
             raise ValidationError(f"{spec.name}: expected string, got {type(value).__name__}")
-        return " ".join(value.split())
+        cleaned = " ".join(value.split())
+        if PLACEHOLDER_RE.match(cleaned):
+            raise PlaceholderValue(f"{spec.name}: placeholder value {cleaned!r}")
+        return cleaned
 
     if spec.kind == "num":
         try:
@@ -193,11 +212,15 @@ def validate_object(payload: dict[str, Any], fields: list[Field]) -> dict[str, A
     out: dict[str, Any] = {}
     for spec in fields:
         if spec.name in payload and payload[spec.name] is not None:
-            out[spec.name] = _coerce(payload[spec.name], spec)
-        elif spec.required:
+            try:
+                out[spec.name] = _coerce(payload[spec.name], spec)
+                continue
+            except PlaceholderValue:
+                # Echoed skeleton: treat as if the field were absent.
+                pass
+        if spec.required:
             raise ValidationError(f"missing required field {spec.name!r}")
-        else:
-            out[spec.name] = spec.default
+        out[spec.name] = spec.default
     return out
 
 
@@ -217,7 +240,7 @@ def describe(spec: Spec) -> str:
             if f.kind == "list" and f.item_fields:
                 parts.append(f'"{f.name}": [{{{render(f.item_fields)}}}]')
             elif f.kind == "list":
-                parts.append(f'"{f.name}": ["..."]')
+                parts.append(f'"{f.name}": ["<text>"]')
             elif f.kind == "num":
                 bounds = ""
                 if f.low is not None and f.high is not None:
@@ -226,7 +249,7 @@ def describe(spec: Spec) -> str:
             elif f.kind == "bool":
                 parts.append(f'"{f.name}": true')
             else:
-                parts.append(f'"{f.name}": "..."')
+                parts.append(f'"{f.name}": "<text>"')
         return ", ".join(parts)
 
     return "{" + render(spec.fields) + "}"

@@ -1,0 +1,117 @@
+{
+  "generated_at": "20260817T015132Z",
+  "model": "qwen2.5:3b",
+  "broken_agents": null,
+  "citation_existence_ok": true,
+  "records": [
+    {
+      "complaint_id": "9800755",
+      "product": "Debt or credit management",
+      "company": "CAPITAL ONE FINANCIAL CORPORATION",
+      "disposition": "route to institution",
+      "confidence": 0.73,
+      "claims": [
+        {
+          "claim": "I had no knowledge of the accounts for several years and was in college when they were opened.",
+          "node_id": "1026.52(a)(1)-4",
+          "citation": "Comment 1026.52(a)(1)-4"
+        }
+      ],
+      "objections": [
+        {
+          "objection": "The conduct may be lawful, as the family member who opened the accounts fraudulently is not necessarily liable for Capital One's actions in investigating and closing the fraudulent accounts. Additionally, the cited provisions (Comment 1026.52(a)(1)-4) do not directly apply to the consumer's complaint about Capital One's investigation process.",
+          "strength": 0.3
+        },
+        {
+          "objection": "The facts may be too thin as there is no clear evidence that the accounts were opened fraudulently by Capital One itself, only that they were opened by a family member who used the consumer's name and Social Security number to open fraudulent accounts.",
+          "strength": 0.2
+        },
+        {
+          "objection": "The consumer may have misread or misunderstood some of the disclosures provided by Capital One regarding account ownership and purchases, leading to confusion about their role in the investigation process.",
+          "strength": 0.15
+        }
+      ],
+      "unavailable": [],
+      "seconds": 150.8,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 25772.436166007537,
+            "tokens_in": 588,
+            "tokens_out": 279,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 42082.77823601384,
+            "tokens_in": 1463,
+            "tokens_out": 92,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 21035.05202999804,
+            "tokens_in": 559,
+            "tokens_out": 216,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 13.085878978017718,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "ok",
+            "latency_ms": 30465.250295994338,
+            "tokens_in": 539,
+            "tokens_out": 348,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 31375.559567997698,
+            "tokens_in": 917,
+            "tokens_out": 241,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [],
+        "tokens_in": 4066,
+        "tokens_out": 1176,
+        "latency_ms": 150744.2,
+        "cost_usd": 0.0,
+        "citations_accepted": 1,
+        "citations_rejected": 0,
+        "citation_acceptance": 1.0
+      }
+    }
+  ]
+}

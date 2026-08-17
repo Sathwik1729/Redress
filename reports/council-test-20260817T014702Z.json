@@ -1,0 +1,107 @@
+{
+  "generated_at": "20260817T014702Z",
+  "model": "qwen2.5:3b",
+  "broken_agents": null,
+  "citation_existence_ok": true,
+  "records": [
+    {
+      "complaint_id": "9800755",
+      "product": "Debt or credit management",
+      "company": "CAPITAL ONE FINANCIAL CORPORATION",
+      "disposition": "route to institution",
+      "confidence": 0.91,
+      "claims": [],
+      "objections": [
+        {
+          "objection": "The conduct may be lawful, the cited provisions may not apply, or the facts may be too thin to support a complaint against Capital One.",
+          "strength": 0.25
+        },
+        {
+          "objection": "The consumer may have misread a disclosure and is conflating their own identity theft with that of another individual who opened fraudulent accounts in their name.",
+          "strength": 0.35
+        }
+      ],
+      "unavailable": [],
+      "seconds": 124.0,
+      "ledger": {
+        "model": "qwen2.5:3b",
+        "agents": [
+          {
+            "agent": "extractor",
+            "status": "ok",
+            "latency_ms": 25933.575803996064,
+            "tokens_in": 583,
+            "tokens_out": 168,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "mapper",
+            "status": "ok",
+            "latency_ms": 39381.59803400049,
+            "tokens_in": 1461,
+            "tokens_out": 33,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "harm",
+            "status": "ok",
+            "latency_ms": 18529.065479000565,
+            "tokens_in": 556,
+            "tokens_out": 146,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "pattern",
+            "status": "ok",
+            "latency_ms": 36.712079017888755,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "attempts": 1,
+            "error": null,
+            "note": "deterministic, no model call",
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "dissent",
+            "status": "ok",
+            "latency_ms": 17242.9845839506,
+            "tokens_in": 508,
+            "tokens_out": 156,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          },
+          {
+            "agent": "synthesis",
+            "status": "ok",
+            "latency_ms": 22863.663440046366,
+            "tokens_in": 761,
+            "tokens_out": 130,
+            "attempts": 1,
+            "error": null,
+            "note": null,
+            "cost_usd": 0.0
+          }
+        ],
+        "failed": [],
+        "tokens_in": 3869,
+        "tokens_out": 633,
+        "latency_ms": 123987.6,
+        "cost_usd": 0.0,
+        "citations_accepted": 0,
+        "citations_rejected": 1,
+        "citation_acceptance": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+
+  Council — 1 complaint(s)
+  ────────────────────────────────────────────────────────────────────
+  corpus 10,681 nodes | model qwen2.5:3b
+
+──────────────────────────────────────────────────────────────────────────────
+ANALYST BRIEF — complaint 9800755
+Institution: CAPITAL ONE FINANCIAL CORPORATION
+Decision support for human review. Not legal advice, not a verdict.
+──────────────────────────────────────────────────────────────────────────────
+
+RECOMMENDED DISPOSITION
+──────────────────────────────────────────────────────────────────────────────
+  ROUTE TO INSTITUTION      confidence 0.73
+
+  The complaint describes a scenario where the consumer's accounts were opened
+  fraudulently by a family member, and Capital One has acknowledged the fraud
+  but has not taken further action regarding the investigation process. The
+  established claims align with the provisions mentioned (Comment
+  1026.52(a)(1)-4), indicating that the consumer had no knowledge of these
+  accounts. However, the dissenting objections suggest that Capital One's
+  actions in investigating and closing the fraudulent accounts are lawful, and
+  there is insufficient evidence to support a claim for relief.
+
+EXTRACTED FACTS
+──────────────────────────────────────────────────────────────────────────────
+  institution        Capital One
+  completeness       0.20
+  dates              2020
+
+  The complainant's accounts were opened fraudulently by a family member, and
+  the other card companies acknowledged the fraud and closed the accounts
+  immediately. The investigation department at Capital One has been slow in
+  responding to the complainant's claims.
+
+  still needed from the consumer:
+    · Proof that the accounts were opened fraudulently by a family member who owes thousands of dollars in bankruptcy.
+    · Evidence that the purchases were made in Florida, while the police report was filed in NY.
+    · Information on Capital One's process for determining investigation results when the complainant had no knowledge of the accounts.
+
+PROVISIONS IMPLICATED
+──────────────────────────────────────────────────────────────────────────────
+  Comment 1026.52(a)(1)-4   [commentary, confidence 0.80]
+    I had no knowledge of the accounts for several years and was in college
+    when they were opened.
+      — Date on which account may first be used by consumer to engage in
+      transactions. i. Methods of compliance. For purposes of § 1026.52(a)(1),
+      an account is considered open no earlier than the date on which the
+      account may first be used by the c
+
+
+HARM ASSESSMENT
+──────────────────────────────────────────────────────────────────────────────
+  severity 2.0/5      urgency 3.0/5
+  exposure: The financial exposure is significant as the accounts were opened fraudulently, and purchases were made in Florida under the victim's name. The total amount of fraudulent activities could be substantial.
+  vulnerability: I had no knowledge of them for several years, He has a history of doing this and his name was linked on not just Capital One but XXXX, XXXX and XXXX
+
+  The fraud has been ongoing since 2020 and the victim's family member has a
+  history of identity theft. The purchases were made in Florida under the
+  victim's name, indicating significant financial exposure. Additionally, the
+  lack of knowledge about the accounts for several years and the repeated
+  involvement by the same individual suggest vulnerabilities in Capital One’s
+  fraud detection process.
+
+PATTERN — computed from the historical corpus
+──────────────────────────────────────────────────────────────────────────────
+  complaints against this institution   52
+  answered late                         0  (0% vs 2% sector)
+  most common issues:
+    · Managing an account  (6)
+    · Closing an account  (5)
+    · Getting a credit card  (4)
+  nearest prior complaints:
+    · 9984984  sim 0.89  Opening an account
+    · 9970028  sim 0.86  Managing an account
+    · 9993314  sim 0.84  Managing an account
+
+DISSENT — the case against acting
+──────────────────────────────────────────────────────────────────────────────
+  [███       ] 0.30
+    The conduct may be lawful, as the family member who opened the accounts
+    fraudulently is not necessarily liable for Capital One's actions in
+    investigating and closing the fraudulent accounts. Additionally, the cited
+    provisions (Comment 1026.52(a)(1)-4) do not directly apply to the
+    consumer's complaint about Capital One's investigation process.
+
+  [██        ] 0.20
+    The facts may be too thin as there is no clear evidence that the accounts
+    were opened fraudulently by Capital One itself, only that they were opened
+    by a family member who used the consumer's name and Social Security number
+    to open fraudulent accounts.
+
+  [██        ] 0.15
+    The consumer may have misread or misunderstood some of the disclosures
+    provided by Capital One regarding account ownership and purchases, leading
+    to confusion about their role in the investigation process.
+
+  Strongest reason to close: While the complaint highlights issues with
+  communication and evidence collection during the investigation, there is no
+  clear evidence that Capital One's conduct was unlawful or negligent. The
+  consumer should focus on addressing the fraudulent activities of their
+  family member rather than seeking accountability from Capital One for
+  actions they did not take.
+
+NEXT ACTIONS
+──────────────────────────────────────────────────────────────────────────────
+  1. request more information from the consumer regarding their understanding
+  of account disclosures
+
+WHAT WOULD CHANGE THIS RECOMMENDATION
+──────────────────────────────────────────────────────────────────────────────
+  new evidence emerges showing Capital One's direct involvement in opening the
+  fraudulent accounts
+
+PROVENANCE
+──────────────────────────────────────────────────────────────────────────────
+  model              qwen2.5:3b
+  latency            150.7s
+  tokens             4066 in / 1176 out
+  citations          1 accepted, 0 rejected by the resolution gate
+  agents             extractor:ok, mapper:ok, harm:ok, pattern:ok, dissent:ok, synthesis:ok
+
+
+  ────────────────────────────────────────────────────────────────────
+  complaints            1
+  wall clock            151s   (151s per case)
+  citations accepted    1
+  citations rejected    0   by the resolution gate
+  citation existence    100%   every rendered citation resolves to a corpus row
+  runs with dissent     1/1
+  degraded runs         0/1
+  dispositions:
+      1  route to institution
+
+  wrote /home/sathwik-itthagoni/Desktop/Resume/redress/reports/council-test-20260817T015132Z.json
+

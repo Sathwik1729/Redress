@@ -35,11 +35,18 @@ python precompute.py                         # embed corpus + queries (~35 min, 
 python eval.py --split test                  # the retrieval ablation
 python eval_outcome.py                       # outcome forecast vs baselines
 python run_council.py --limit 1              # one analyst brief
-python -m pytest tests ingest/tests -q       # 103 tests
+python -m pytest tests ingest/tests -q       # 105 tests
 ```
 
+Or `./reproduce.sh` to run all of it end to end, `./reproduce.sh fast` to skip
+the embedding step. A rendered brief is committed at
+[`examples/sample-brief.txt`](examples/sample-brief.txt) if you would rather read
+the output than generate it.
+
 Everything runs locally at zero API cost. Both data sources are US Government
-works in the public domain and need no credentials.
+works in the public domain and need no credentials. `pytest` passes on a bare
+clone — the retrieval and council suites build synthetic corpora, and the
+end-to-end ingest tests skip themselves until the CFR XML is fetched.
 
 ---
 
@@ -174,9 +181,18 @@ council/      six agents -> analyst brief
   brief.py    renderer: unresolved claims and dead agents cannot be hidden
   outcome.py  forecast target + baselines
 
-eval.py · eval_outcome.py · run_council.py · precompute.py
+eval.py · eval_outcome.py · run_council.py · precompute.py · reproduce.sh
 reports/      every number in this README, dated, with its raw JSON
+examples/     a rendered analyst brief, committed so output is readable on sight
+.github/      CI: unit tests, plus the real parser run against live eCFR
 ```
+
+**CI enforces the ingest invariants.** Part 1006 is 231 KB and needs no
+embeddings, so every push re-parses the live document and fails the build on any
+unplaced marker, unbound commentary anchor, missing known provision, or
+cross-reference resolution below 99%. A citation that points at the wrong
+provision looks perfectly well-formed, so parsing the real document is the only
+check that catches a regression.
 
 ### 1. Ingestion — making regulations citable
 
@@ -352,7 +368,7 @@ a difference of averages, and the eval CLI prints what it excluded and why.
 | 5 | Consumer and supervisor surfaces | not started |
 | 6 | Hardening and write-up | **this document** |
 
-103 tests. Each regression case is a bug that actually occurred, and most were
+105 tests. Each regression case is a bug that actually occurred, and most were
 silent corruptions — a citation pointing at the wrong provision while looking
 entirely well-formed.
 

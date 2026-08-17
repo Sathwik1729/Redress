@@ -1,0 +1,83 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    name: unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # The suite runs on a bare clone: retrieval and council tests build
+      # synthetic corpora, and the end-to-end ingest tests skip themselves when
+      # the CFR XML has not been fetched.
+      - run: python -m pytest tests ingest/tests -q
+
+  ingest:
+    name: parser against live eCFR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      # Part 1006 is 231 KB and needs no embeddings, so the real parser can run
+      # on every push. This is the check that matters: a citation that points at
+      # the wrong provision looks perfectly well-formed, so the only way to catch
+      # a regression is to parse the actual document and assert on the report.
+      - name: Fetch Part 1006
+        run: python ingest/fetch.py 1006
+
+      - name: Parse and enforce ingest invariants
+        run: |
+          python ingest/build.py ingest/data/title-12-part-1006.xml --out ingest/out
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "ingest")
+          from ecfr.parse import parse_part
+          from ecfr.supplement import parse_supplement, to_nodes
+
+          parsed = parse_part("ingest/data/title-12-part-1006.xml")
+          index = {n.node_id: n for n in parsed.nodes}
+          comments, unparsed = parse_supplement(parsed.root, part="1006.0")
+          _, orphans = to_nodes(comments, index, part="1006")
+
+          failures = []
+          if parsed.unresolved_markers:
+              failures.append(f"unplaced markers: {parsed.unresolved_markers}")
+          if unparsed:
+              failures.append(f"unparsed commentary anchors: {unparsed}")
+          if orphans:
+              failures.append(f"comments bound to no rule: {[c.comment_id for c in orphans]}")
+
+          # Provisions that vanished or were misfiled before the hierarchy fixes.
+          # Each is the target of a real Official Interpretation.
+          for node_id in ("1006.6(d)(4)(ii)(C)(5)", "1006.6(d)(4)(iii)",
+                          "1006.14(h)(2)(iii)", "1006.14(b)(2)(i)"):
+              if node_id not in index:
+                  failures.append(f"missing provision: {node_id}")
+
+          internal = [r for n in parsed.nodes for r in n.xrefs
+                      if r.kind in ("absolute", "relative")]
+          resolved = sum(1 for r in internal if r.target in index)
+          rate = resolved / len(internal)
+          if rate < 0.99:
+              failures.append(f"internal xref resolution {rate:.1%} below 99%")
+
+          if failures:
+              print("INGEST REGRESSION")
+              for f in failures:
+                  print(f"  - {f}")
+              raise SystemExit(1)
+          print(f"ok: {len(parsed.nodes)} rules, {len(comments)} comments, "
+                f"xrefs {rate:.1%}, 0 unplaced markers")
+          PY

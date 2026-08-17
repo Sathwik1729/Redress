@@ -8,6 +8,7 @@ actually occurred while building it.
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -87,7 +88,26 @@ def test_malformed_list_element_is_dropped_not_the_whole_list():
 def test_describe_renders_a_json_skeleton():
     spec = Spec("s", [Field("a", "str"), Field("b", "num", low=0, high=1)])
     rendered = describe(spec)
-    assert '"a": "..."' in rendered and '"b": 0' in rendered
+    assert '"a": "<text>"' in rendered and '"b": 0' in rendered
+
+
+def test_echoed_placeholder_is_treated_as_absent():
+    """REGRESSION: the model copied the prompt's skeleton back and `...` rendered
+    into a brief as if it were a finding ("exposure: ..."). An optional field
+    falls back to its default; a required one fails so the retry fires."""
+    spec = Spec("s", [Field("needed", "str"),
+                      Field("optional", "str", required=False, default="")])
+    assert validate('{"needed": "real", "optional": "..."}', spec)["optional"] == ""
+    assert validate('{"needed": "real", "optional": "<text>"}', spec)["optional"] == ""
+    assert validate('{"needed": "real", "optional": "N/A"}', spec)["optional"] == ""
+    with pytest.raises(ValidationError):
+        validate('{"needed": "...", "optional": "x"}', spec)
+
+
+def test_genuine_short_answers_are_not_mistaken_for_placeholders():
+    spec = Spec("s", [Field("a", "str")])
+    for real in ("No", "None found in the record", "$40.00", "2024"):
+        assert validate(json.dumps({"a": real}), spec)["a"] == real
 
 
 # --------------------------------------------------- truncation repair
