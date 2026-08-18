@@ -90,20 +90,37 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: redress_test
         ports: ["5432:5432"]
         options: >-
           --health-cmd pg_isready --health-interval 5s
           --health-timeout 5s --health-retries 10
     env:
-      REDRESS_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/redress_test
-      REDRESS_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/redress_test
+      # NOT the postgres superuser. A superuser has rolbypassrls and skips every
+      # policy, so connecting as one would make the tenant-isolation tests pass
+      # while proving nothing at all.
+      REDRESS_DATABASE_URL: postgresql://redress:redress@localhost:5432/redress_test
+      REDRESS_TEST_DATABASE_URL: postgresql://redress:redress@localhost:5432/redress_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements-api.txt pytest httpx
+
+      # The postgres service container's default user is a superuser, and
+      # PostgreSQL exempts superusers from row-level security no matter what the
+      # policies say -- FORCE binds the table owner, not a superuser. Running
+      # the suite as postgres is how the first CI run failed: tenant B really
+      # could read tenant A's rows. Create an ordinary role that owns the schema
+      # and is subject to its own policies, which is also the role separation
+      # the production note in 001 calls for.
+      - name: Create an unprivileged role to own and query the schema
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE redress LOGIN PASSWORD 'redress';" \
+            -c "CREATE DATABASE redress_test OWNER redress;"
 
       # Seed passwords are generated per run rather than pinned in the
       # workflow, so nothing that looks like a credential lives in the repo.

@@ -35,7 +35,7 @@ python precompute.py                         # embed corpus + queries (~35 min, 
 python eval.py --split test                  # the retrieval ablation
 python eval_outcome.py                       # outcome forecast vs baselines
 python run_council.py --limit 1              # one analyst brief
-python -m pytest tests ingest/tests -q       # 134 tests
+python -m pytest tests ingest/tests -q       # 135 tests
 ```
 
 Or `./reproduce.sh` to run all of it end to end, `./reproduce.sh fast` to skip
@@ -422,7 +422,7 @@ a difference of averages, and the eval CLI prints what it excluded and why.
 
 Still open: Phase 5 (consumer and supervisor UI). The API is built and tested but has not been deployed to a public URL.
 
-134 tests. Each regression case is a bug that actually occurred, and most were
+135 tests. Each regression case is a bug that actually occurred, and most were
 silent corruptions — a citation pointing at the wrong provision while looking
 entirely well-formed.
 

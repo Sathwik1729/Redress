@@ -105,6 +105,42 @@ def token_for(client, email: str, password: str = "correct-horse") -> str:
     return response.json()["token"]
 
 
+# ------------------------------------------------- is the suite even valid?
+
+
+def test_the_test_connection_does_not_bypass_rls():
+    """Guard: prove the suite is capable of failing.
+
+    PostgreSQL exempts superusers and BYPASSRLS roles from row-level security
+    unconditionally -- FORCE binds the table owner, not a superuser. Connected
+    as one, every isolation test below passes trivially while proving nothing.
+
+    This is not hypothetical. The first CI run connected as the postgres service
+    container's default superuser and the tenant tests failed correctly, because
+    tenant B genuinely could read tenant A's rows. That is the same shape as the
+    failure this whole schema was written against: policies present, connection
+    bypassing them.
+
+    Ordered first so a bypassing connection produces one clear diagnostic
+    instead of a scatter of confusing isolation failures.
+    """
+    with db.privileged("migrate") as cursor:
+        cursor.execute(
+            "SELECT current_user AS role, rolsuper, rolbypassrls"
+            " FROM pg_roles WHERE rolname = current_user"
+        )
+        row = cursor.fetchone()
+
+    assert not row["rolsuper"], (
+        f"connected as superuser {row['role']!r}; RLS is bypassed and every "
+        f"isolation test below would pass without proving anything. "
+        f"Connect as an ordinary role that owns the schema."
+    )
+    assert not row["rolbypassrls"], (
+        f"role {row['role']!r} has BYPASSRLS; the isolation tests cannot fail."
+    )
+
+
 # ------------------------------------------------------- the exit criterion
 
 
